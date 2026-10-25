@@ -1,6 +1,6 @@
 # Mitchell Cuvar
 
-Information Systems student at UTSA pursuing a BBA in Information Systems, with interests in cybersecurity, security analysis, networking, and data analysis.
+Information Systems student at UTSA pursuing a BBA in Information Systems, with interests in cybersecurity, security analysis, networking, and data analysis, and database management.
 
 ## Featured security and analyst work
 
