@@ -1,13 +1,18 @@
-# User Stories and Requirements Analysis
+# When a user story needs supporting documentation
 
-An academic writing sample evaluating user-story cards in Extreme Programming, based on Ian Sommerville's Software Engineering (10th edition).
+This [writing sample](user-stories-analysis.docx) examines how a short user story can help prioritize work while leaving gaps in the details a reviewer needs. It draws on Ian Sommerville's *Software Engineering*, 10th edition.
 
-## Analysis
-- Explains how user stories support prioritization, stakeholder discussion, and incremental delivery.
-- Evaluates ambiguity, dependencies, customer availability, and changing scope.
-- Identifies security, performance, accessibility, regulatory, and traceability requirements that may need supporting specifications and acceptance criteria.
+## Review method
 
-## Analyst relevance
-Demonstrates written analysis of requirements tradeoffs and the ability to connect delivery methods with documentation and control needs. This is a literature-based analysis, not an implemented application or a requirements engagement with a real client.
+Open the Word document in Word or LibreOffice. No software build is required. Read the discussion of changing scope and dependencies, then compare it with the treatment of security, accessibility, performance and regulatory constraints.
 
-[Read the original paper](user-stories-analysis.docx)
+```mermaid
+flowchart TD
+    A[User story] --> B[Discuss the intended outcome]
+    B --> C{Can a reviewer test it?}
+    C -->|Yes| D[Record acceptance criteria]
+    C -->|No| E[Clarify constraints and dependencies]
+    E --> B
+```
+
+For example, a request to share a report still leaves an editor with questions. Who can change it? Who may only read it? What result proves that an outside account was denied? The [Linux permissions project](../linux-access-control/) illustrates how an access matrix can answer those questions. This example connects the two projects and is separate from the original paper.

@@ -1,0 +1,11 @@
+elapsed_seconds,source_id,destination_port,tcp_flags
+0,A,502,SYN
+1,B,80,SYN
+1,C,18080,SYN
+2,D,9050,SYN
+4,E,63981,SYN
+6,F,8002,SYN
+13,G,10079,SYN
+15,H,1,SYN
+31,I,5177,SYN
+41,J,35549,SYN

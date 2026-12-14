@@ -1,19 +1,35 @@
-# Linux Access Control and Least Privilege
+# Linux file access | Two different permission failures
 
-Configured and tested a Finance file-sharing environment in an Ubuntu Server VM. This project demonstrates Linux access management, exposure remediation, permission troubleshooting, and access-matrix documentation.
+A shared ledger blocked a teammate's edits while a confidential report was readable outside the group. I fixed the two paths separately in an Ubuntu Server VM using fictitious Finance data.
 
-## Work performed
-- Used separate accounts and finance-group membership to separate analyst access from other staff.
-- Configured a setgid shared directory at mode 2770 and corrected shared files to mode 660 for analyst collaboration.
-- Remediated a world-readable confidential report using group ownership, directory mode 750, and file mode 640.
-- Tested allowed and denied actions as individual users, including an administrative account without sudo.
-- Used setfacl/getfacl and namei to analyze ACL masks, directory traversal, and file access; compared umask defaults.
+**Stack:** Linux discretionary access control, POSIX ACLs, setgid, chmod, chgrp, namei, getfacl and umask.
 
-## Evidence
-- [Original report with screenshots](access-control-report.pdf)
-- [Access matrices](access-matrices.pdf)
+```mermaid
+flowchart TD
+    A[Account and group membership] --> B[Directory traversal]
+    B --> C[File mode and ACL mask]
+    C --> D[Read or edit test]
+    D --> E[Record allowed and denied actions]
+```
 
-## Validation boundary
-Analyst collaboration and blocking the unauthorized staff account are captured. The auditor ACL shown in screenshots grants directory read without execute, allowing listing but preventing the required file read. The report identifies directory --x as the correction and reports subsequent success without screenshots. Corrected/revoked auditor access in the matrices is therefore not independently screenshot-verified. This distinction demonstrates why permissions require user-level validation.
+| Path | Cause | Change and check |
+| --- | --- | --- |
+| Shared ledger | Group ownership was inherited, but a file was 644 | Kept the directory at 2770, changed the shared file to 660 and verified the teammate could edit |
+| Confidential report | Directory 755 and file 644 allowed outside reads | Set the group to finance and modes to 750 and 640. Two analysts retained read access and the outside account was denied |
+| Auditor exception | Directory read allowed listing but lacked traversal | Identified execute-only directory access plus file read as the intended correction |
 
-Academic lab with fictitious Finance data. The original report includes AI-assistance disclosure. Its final reference to mandatory access control should read discretionary access control (DAC); this lab evaluates Unix permissions and POSIX ACLs, not an SELinux/AppArmor policy.
+## Review or reproduce
+
+Open the [access matrices](access-matrices.pdf) and [report with screenshots](access-control-report.pdf). The matrices cover five account contexts and distinguish expected outcomes from observed checks. The auditor correction and revocation lack final screenshot evidence.
+
+On a comparable Ubuntu test VM with the `acl` package and the same fictitious accounts, inspect each path component and test actual access as separate users. These commands assume administrator access to the VM.
+
+```sh
+report=/srv/finance/reports/salaries.csrv
+namei -l "$report"
+getfacl /srv/finance/reports "$report"
+sudo -u alice test -r "$report" && echo "Analyst can read"
+sudo -u carol test -r "$report" && echo "Unexpected access"
+```
+
+Check that the file exists and both users resolve first. A missing path or failed account lookup can also make a read test fail. The original report discloses AI assistance. Its concluding reference to mandatory access control should read discretionary access control.

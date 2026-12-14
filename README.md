@@ -1,29 +1,22 @@
 # Mitchell Cuvar
 
-Information Systems student at UTSA pursuing a BBA in Information Systems, with interests in cybersecurity, security analysis, networking, and data analysis, and database management.
+I study Information Systems at the University of Texas at San Antonio. I like troubleshooting problems where two checks seem to disagree. Why did a disabled service keep running? Why did a firewall record traffic while the reporting dashboard showed zero?
 
-## Featured security and analyst work
+## Technical projects
 
-| Project | Demonstrated skills | Evidence |
-| --- | --- | --- |
-| [Linux Process Investigation](projects/linux-process-investigation/) | Process triage, system-call analysis, systemd containment, memory controls | Lab report and screenshots |
-| [Linux Access Control](projects/linux-access-control/) | Least privilege, groups, permissions, POSIX ACLs, access testing | Lab report, screenshots, access matrices |
-| [Requirements Analysis](projects/requirements-analysis/) | User stories, requirement gaps, security constraints, traceability | Academic writing sample |
+| Project | What I verified |
+| --- | --- |
+| [Docker service hardening](https://github.com/mitchcuvar-oss/mitchcuvar-oss/tree/main/projects/container-hardening) | Reduced a Python image from 1.63 GB to 177 MB and tested the service with a read-only filesystem and no effective Linux capabilities. |
+| [AWS honeypot and log analysis](https://github.com/mitchcuvar-oss/mitchcuvar-oss/tree/main/projects/aws-honeypot) | Resolved an IPv4/IPv6 mismatch and reconstructed 41 seconds of inbound traffic from the local firewall log. Includes an offline Python summary. |
+| [Linux process investigation](https://github.com/mitchcuvar-oss/mitchcuvar-oss/tree/main/projects/linux-process-investigation) | Traced a recurring process to a systemd unit and checked the difference between stopping and disabling it. |
+| [Linux access control](https://github.com/mitchcuvar-oss/mitchcuvar-oss/tree/main/projects/linux-access-control) | Restored shared edits and restricted a confidential report. Two matrices document permitted and denied actions. |
 
-These projects were completed as coursework. Each summary distinguishes documented results from limitations.
+These are hands-on projects from my UTSA studies. The write-ups identify what I changed, what I tested and what remained open.
 
-## Other technical projects
+## More work
 
-- [Wireshark DNS Analysis](https://github.com/mitchcuvar-oss/wireshark-dns-analysis)
-- [Wireshark TCP vs UDP Analysis](https://github.com/mitchcuvar-oss/wireshark-tcp-vs-udp-analysis)
-- [Linux JSON Filtering](https://github.com/mitchcuvar-oss/linux-json-filtering)
-- [Cybersecurity Tool Organizer - Python](https://github.com/mitchcuvar-oss/cybersecurity-tool-organizer)
-- [Packet Tracer IoT Labs](https://github.com/mitchcuvar-oss/packet-tracer-iot-labs)
-
-## Technical skills
-
-Ubuntu Server, Kali Linux, Linux permissions and ACLs, systemd, strace, Wireshark, DNS/DHCP, Python, PowerShell, jq, Excel, Cisco Packet Tracer, and technical documentation.
-
-## Cybersecurity learning
-
-[Course completion records](https://github.com/mitchcuvar-oss/Certifications): Google Foundations of Cybersecurity; IBM Introduction to Cybersecurity Careers.
+- **Network troubleshooting** — [DNS and DHCP](https://github.com/mitchcuvar-oss/wireshark-dns-analysis), [TCP and UDP](https://github.com/mitchcuvar-oss/wireshark-tcp-vs-udp-analysis), [Cisco Packet Tracer IoT simulation](https://github.com/mitchcuvar-oss/packet-tracer-iot-labs)
+- **Systems administration** — [Ubuntu updates and driver verification](https://github.com/mitchcuvar-oss/mitchcuvar-oss/tree/main/projects/ubuntu-patching)
+- **Python and data tools** — [Security tool organizer](https://github.com/mitchcuvar-oss/cybersecurity-tool-organizer), [Calculator with input recovery](https://github.com/mitchcuvar-oss/mitchcuvar-oss/tree/main/projects/python-calculator), [JSON filtering with jq and PowerShell](https://github.com/mitchcuvar-oss/linux-json-filtering)
+- **Writing** — [Requirements analysis](https://github.com/mitchcuvar-oss/mitchcuvar-oss/tree/main/projects/requirements-analysis)
+- **Training** — [Google and IBM course records](https://github.com/mitchcuvar-oss/Certifications)
