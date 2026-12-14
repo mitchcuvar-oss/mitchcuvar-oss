@@ -15,6 +15,7 @@ These are hands-on projects from my UTSA studies. The write-ups identify what I 
 
 ## More work
 
+- **Desktop support** — [Diagnosing VGA and DRAM startup indicators](https://github.com/mitchcuvar-oss/mitchcuvar-oss/tree/main/projects/desktop-troubleshooting)
 - **Network troubleshooting** — [DNS and DHCP](https://github.com/mitchcuvar-oss/wireshark-dns-analysis), [TCP and UDP](https://github.com/mitchcuvar-oss/wireshark-tcp-vs-udp-analysis), [Cisco Packet Tracer IoT simulation](https://github.com/mitchcuvar-oss/packet-tracer-iot-labs)
 - **Systems administration** — [Ubuntu updates and driver verification](https://github.com/mitchcuvar-oss/mitchcuvar-oss/tree/main/projects/ubuntu-patching)
 - **Python and data tools** — [Security tool organizer](https://github.com/mitchcuvar-oss/cybersecurity-tool-organizer), [Calculator with input recovery](https://github.com/mitchcuvar-oss/mitchcuvar-oss/tree/main/projects/python-calculator), [JSON filtering with jq and PowerShell](https://github.com/mitchcuvar-oss/linux-json-filtering)
